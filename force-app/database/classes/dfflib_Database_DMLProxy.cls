@@ -77,7 +77,7 @@ public abstract class dfflib_Database_DMLProxy{
             if( objList != null && !objList.isEmpty() ){
                 switch on action{
                     when dPUB_BEFORE, dPUB_AFTER_SUCCESS, dPUB_AFTER_FAILURE{
-                        return EventBus.publish( objList );
+                        return EventBus.publishWithAccessLevel( objList, accessLevel );
                     }
                     when dEMPTY_RECBIN{
                         return Database.emptyRecycleBin( objList );
@@ -182,7 +182,7 @@ public abstract class dfflib_Database_DMLProxy{
             if( objList != null && !objList.isEmpty() && accessLevel != null ){
                 switch on action{
                     when dPUB_BEFORE, dPUB_AFTER_SUCCESS, dPUB_AFTER_FAILURE{
-                        return EventBus.publish( objList );
+                        return EventBus.publishWithAccessLevel( objList, accessLevel );
                     }
                     when dEMPTY_RECBIN{
                         return Database.emptyRecycleBin( objList );
@@ -287,7 +287,7 @@ public abstract class dfflib_Database_DMLProxy{
             if( objList != null && !objList.isEmpty() && accessLevel != null ){
                 switch on action{
                     when dPUB_BEFORE, dPUB_AFTER_SUCCESS, dPUB_AFTER_FAILURE{
-                        return EventBus.publish( objList );
+                        return EventBus.publishWithAccessLevel( objList, accessLevel );
                     }
                     when dEMPTY_RECBIN{
                         return Database.emptyRecycleBin( objList );

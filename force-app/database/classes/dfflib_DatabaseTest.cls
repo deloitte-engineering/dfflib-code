@@ -434,6 +434,7 @@ private with sharing class dfflib_DatabaseTest{
 
     /**
      * As per Summer'24 (API v61.0), EventBus.publish(SObject event) returns a System.UnexpectedException when attempting to publish an SObject that represents an object that isn’t a platform event.
+     * EventBus.publishWithAccessLevel(SObject event, AccessLevel accessLevel), introduced in Summer'26 (API v67.0), behaves the same.
      * Therefore, only standard PlatformEvent or project-specific CustomEvent can be specified (though not being able to rely on)
      * Hence, covering as much lines as possible and ensuring those parts of code behave as expected
      */
@@ -920,6 +921,7 @@ private with sharing class dfflib_DatabaseTest{
 
     /**
      * As per Summer'24 (API v61.0), EventBus.publish(SObject event) returns a System.UnexpectedException when attempting to publish an SObject that represents an object that isn’t a platform event.
+     * EventBus.publishWithAccessLevel(SObject event, AccessLevel accessLevel), introduced in Summer'26 (API v67.0), behaves the same.
      * Therefore, only standard PlatformEvent or project-specific CustomEvent can be specified (though not being able to rely on)
      * Hence, covering as much lines as possible and ensuring those parts of code behave as expected
      */
@@ -1419,6 +1421,7 @@ private with sharing class dfflib_DatabaseTest{
 
     /**
      * As per Summer'24 (API v61.0), EventBus.publish(SObject event) returns a System.UnexpectedException when attempting to publish an SObject that represents an object that isn’t a platform event.
+     * EventBus.publishWithAccessLevel(SObject event, AccessLevel accessLevel), introduced in Summer'26 (API v67.0), behaves the same.
      * Therefore, only standard PlatformEvent or project-specific CustomEvent can be specified (though not being able to rely on)
      * Hence, covering as much lines as possible and ensuring those parts of code behave as expected
      */
@@ -1923,6 +1926,7 @@ private with sharing class dfflib_DatabaseTest{
 
     /**
      * As per Summer'24 (API v61.0), EventBus.publish(SObject event) returns a System.UnexpectedException when attempting to publish an SObject that represents an object that isn’t a platform event.
+     * EventBus.publishWithAccessLevel(SObject event, AccessLevel accessLevel), introduced in Summer'26 (API v67.0), behaves the same.
      * Therefore, only standard PlatformEvent or project-specific CustomEvent can be specified (though not being able to rely on)
      * Hence, covering as much lines as possible and ensuring those parts of code behave as expected
      */
