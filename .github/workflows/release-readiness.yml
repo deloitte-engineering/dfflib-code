@@ -15,11 +15,13 @@
 #           job can end "cancelled" although a replacement did the work) or the Dev Hub. A beta
 #           build whose content differs from `main` is the publish guard.
 #
-# Triggers: pull_request_target (opened, synchronize, reopened, labeled,
+# Triggers: pull_request (opened, synchronize, reopened, labeled,
 #           unlabeled): every new head SHA (the alias commit, a release-please
 #           rebuild and "Update branch" all push with a token that runs
 #           workflows) and every change of the release label. No
 #           workflow_dispatch, unlike the repo default: a manual run has no PR to report on.
+#           pull_request, not pull_request_target: the job needs no secrets and
+#           only a read token, so a fork's copy of this file has nothing to leak.
 #
 # Concurrency:
 #   release-readiness-<PR number>-<head SHA>, cancel-in-progress: true. The
@@ -29,7 +31,9 @@
 #   cancels the run of a newer head (which would leave its check cancelled).
 #   Never the `release-notes-override` group, which drops pending runs (R7).
 #
-# Status:   The job has no `if:`, so every PR gets a result, never "pending".
+# Status:   The job has no `if:`, so every PR gets a result. The one exception:
+#           a first-time fork contributor's run waits for a maintainer's
+#           approval and shows "pending" until then.
 #           Check name: `Release readiness`.
 #
 # Inputs:   None.
@@ -55,7 +59,7 @@ concurrency:
   cancel-in-progress: true
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened, labeled, unlabeled]
 
 permissions:
