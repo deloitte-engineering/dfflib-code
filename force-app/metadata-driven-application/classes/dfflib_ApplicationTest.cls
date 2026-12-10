@@ -80,6 +80,43 @@ private with sharing class dfflib_ApplicationTest{
     }
 
     @IsTest
+    private static void applicationConfig_queriesWithoutConfigPermissions(){
+        // Given - a user without any access to the config custom metadata types
+        Profile minimumAccessProfile = [ SELECT Id FROM Profile WHERE Name = 'Minimum Access - Salesforce' LIMIT 1 ];
+        User restrictedUser = new User(
+            Username = 'dfflib.appconfig.' + System.UUID.randomUUID() + '@example.com',
+            Alias = 'cfgtest',
+            Email = 'dfflib.appconfig@example.com',
+            EmailEncodingKey = 'UTF-8',
+            LastName = 'Testing',
+            LanguageLocaleKey = 'en_US',
+            LocaleSidKey = 'en_US',
+            ProfileId = minimumAccessProfile.Id,
+            TimeZoneSidKey = 'America/Los_Angeles'
+        );
+        insert restrictedUser;
+        dfflib_ApplicationConfig appConfig = new dfflib_ApplicationConfig();
+
+        // When - the config is retrieved in the context of that user
+        Exception caughtException;
+        System.runAs( restrictedUser ){
+            Test.startTest();
+            try{
+                appConfig.getDomainConfig( accountSObjTypeText );
+                appConfig.getSelectorConfig( accountSObjTypeText );
+                appConfig.getServiceConfig( accountSrvImplTypeText );
+                appConfig.getUnitOfWorkConfigs();
+            } catch( Exception e ){
+                caughtException = e;
+            }
+            Test.stopTest();
+        }
+
+        // Then - permissions never restrict the retrieval of the config
+        System.Assert.isNull( caughtException, 'Expected the config to be retrieved without config permissions, but got: ' + caughtException?.getMessage() );
+    }
+
+    @IsTest
     private static void unitOfWorkFactory_newInstance_DatabaseContext(){
         // Given - inject UOW configs via the factory's appConfig mock (avoids real metadata query)
         fflib_ApexMocks mocks = new fflib_ApexMocks();
