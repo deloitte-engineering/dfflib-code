@@ -1,0 +1,26 @@
+D'fflib agent skills
+
+Paths below are relative to the skills folder holding dfflib, dfflib-setup,
+dfflib-migrate and dfflib-review side by side.
+
+Documentation content
+---------------------
+The files under dfflib/references/ (except application-to-metadata.apex), and
+the SKILL.md files and assets/ of all four skills, are adapted from the D'fflib
+documentation by Deloitte:
+https://deloitte-engineering.github.io/dfflib/
+Licensed under Creative Commons Attribution-NonCommercial 4.0 International
+(CC-BY-NC-4.0): https://creativecommons.org/licenses/by-nc/4.0/
+Adapted: distilled and condensed for AI agents.
+Apex snippets inside these files are BSD-3-Clause (see Code below); the
+remaining text is CC-BY-NC-4.0.
+
+Code
+----
+Apex snippets in the references and the script template
+dfflib/references/migration/application-to-metadata.apex come from dfflib-code:
+https://github.com/deloitte-engineering/dfflib-code
+Licensed under the BSD 3-Clause License:
+https://github.com/deloitte-engineering/dfflib-code/blob/main/LICENSE
+
+The D'fflib maintainers may relicense this skill set later.
