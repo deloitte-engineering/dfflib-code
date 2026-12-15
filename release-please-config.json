@@ -24,7 +24,8 @@
                 "build",
                 "code-examples",
                 "docs",
-                "manifest"
+                "manifest",
+                "skills"
             ]
         }
     }
