@@ -78,11 +78,11 @@ jobs:
         with:
           pat: ${{ secrets.RELEASE_TOKEN }}
 
-      # release-please-action v5.0.0 (node24; its only breaking change). In
+      # release-please-action v5.0.3 (node24 is v5's only breaking change). In
       # manifest mode the action ignores the release-as input: force a version
       # with a Release-As commit footer.
       - name: Open or update the release PR
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
         with:
           token: ${{ steps.release-token.outputs.token }}
           config-file: release-please-config.json
