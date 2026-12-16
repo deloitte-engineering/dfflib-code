@@ -20,8 +20,6 @@
 #           rebuild and "Update branch" all push with a token that runs
 #           workflows) and every change of the release label. No
 #           workflow_dispatch, unlike the repo default: a manual run has no PR to report on.
-#           pull_request, not pull_request_target: the job needs no secrets and
-#           only a read token, so a fork's copy of this file has nothing to leak.
 #
 # Concurrency:
 #   release-readiness-<PR number>-<head SHA>, cancel-in-progress: true. The

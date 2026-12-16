@@ -57,7 +57,7 @@ runs:
       shell: bash
       run: |
         set -euo pipefail
-        echo "version=2.156.8" >> "$GITHUB_OUTPUT"
+        echo "version=2.161.16" >> "$GITHUB_OUTPUT"
 
     - name: Restore the Salesforce CLI cache
       id: cache
