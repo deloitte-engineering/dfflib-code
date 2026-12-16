@@ -16,8 +16,8 @@
 // =============================================================================
 
 const { BOX_STATE, INVALID_REASON, readBox } = require('./release-box.cjs');
-const { RELEASE_TAGGED_LABEL, listLabelNames } = require('./release-label.cjs');
-const { RELEASE_PR_LABEL, fromThisRepo } = require('./release-pr.cjs');
+const { listLabelNames } = require('./release-label.cjs');
+const { RELEASE_PR_LABEL, RELEASE_TAGGED_LABEL, RELEASE_PR_STATE, releasePrState, fromThisRepo } = require('./release-pr.cjs');
 const { contentTagGuard, githubReads, readProjectText, recordedBetaBuild } = require('./release-record.cjs');
 const { contentTag } = require('./release-content-tag.cjs');
 const { standaloneFirst } = require('./release-package-set.cjs');
@@ -108,7 +108,7 @@ async function checkPublishable({ github, owner, repo, prNumber, defaultBranch }
   const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: prNumber });
   if (pr.merged !== true) return refused(`PR #${prNumber} is not merged`, 'Publish runs once it is merged');
   const labels = await listLabelNames({ github, owner, repo, prNumber });
-  if (!labels.includes(RELEASE_PR_LABEL) && !labels.includes(RELEASE_TAGGED_LABEL)) {
+  if (releasePrState(labels) === null) {
     return refused(`PR #${prNumber} is not a release PR (no "${RELEASE_PR_LABEL}" or "${RELEASE_TAGGED_LABEL}" label)`, 'Run publish on a merged release PR');
   }
   if (!fromThisRepo(pr, { owner, repo })) return refused(`PR #${prNumber} comes from a fork`, 'A release PR comes from this repository; nothing is published from a fork');
@@ -177,7 +177,7 @@ async function publishRelease({ github, owner, repo, prNumber, defaultBranch, de
     promote: packages.every((each) => each.released),
     tag: tagSha === mergeSha,
     release: Boolean(await findRelease(ctx, tag)),
-    labels: labels.includes(RELEASE_TAGGED_LABEL) && !labels.includes(RELEASE_PR_LABEL),
+    labels: releasePrState(labels) === RELEASE_PR_STATE.PUBLISHED,
   };
   if (Object.values(done).every(Boolean)) {
     Object.keys(done).forEach((step) => { steps[step] = 'already done'; });
@@ -238,9 +238,10 @@ async function publishRelease({ github, owner, repo, prNumber, defaultBranch, de
       });
       return `created ${data.html_url}`;
     },
+    // Safe to repeat: GitHub ignores a label already present, removeLabel a missing one.
     async labels() {
-      if (!labels.includes(RELEASE_TAGGED_LABEL)) await github.rest.issues.addLabels({ owner, repo, issue_number: prNumber, labels: [RELEASE_TAGGED_LABEL] });
-      if (labels.includes(RELEASE_PR_LABEL)) await removeLabel(ctx, RELEASE_PR_LABEL);
+      await github.rest.issues.addLabels({ owner, repo, issue_number: prNumber, labels: [RELEASE_TAGGED_LABEL] });
+      await removeLabel(ctx, RELEASE_PR_LABEL);
       return `"${RELEASE_TAGGED_LABEL}" on, "${RELEASE_PR_LABEL}" off`;
     },
   };

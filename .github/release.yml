@@ -12,9 +12,16 @@
 # ║   - Features: enhancement, feat, features                                    ║
 # ║   - Bugs: bug, fix, bugfix                                                   ║
 # ║   - Misc: refactor, perf, chore, ci, * (catch-all)                           ║
+# ║                                                                              ║
+# ║ EXCLUDED: the release PR labels (autorelease: pending, autorelease: tagged). ║
 # ╚══════════════════════════════════════════════════════════════════════════════╝
 
 changelog:
+  exclude:
+    labels:
+      - "autorelease: pending"
+      - "autorelease: tagged"
+
   categories:
     - title: 🛠 Breaking Changes
       labels:
