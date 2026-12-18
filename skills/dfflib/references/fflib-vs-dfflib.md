@@ -1,5 +1,6 @@
 ---
 source: [https://deloitte-engineering.github.io/dfflib/docs/what/dfflib/, https://deloitte-engineering.github.io/dfflib/docs/what/fflib-enterprise-design-patterns/, https://deloitte-engineering.github.io/dfflib/docs/faq/, https://deloitte-engineering.github.io/dfflib/docs/why/comparison/, https://deloitte-engineering.github.io/dfflib/docs/why/business-benefits/, https://deloitte-engineering.github.io/dfflib/docs/why/technical-benefits/]
+license: CC-BY-NC-4.0
 dfflib-version: 1.0.0
 ---
 

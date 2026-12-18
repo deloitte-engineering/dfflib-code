@@ -1,7 +1,7 @@
 ---
 name: dfflib-setup
 description: "Sets up D'fflib conventions for a Salesforce project: detects the Application class, naming, distribution and adoption maturity, then writes dfflib.project.md. Use before first D'fflib code generation or migration, when D'fflib conventions change, or when another dfflib skill needs conventions and dfflib.project.md is missing."
-license: CC-BY-NC-4.0 AND BSD-3-Clause (see dfflib/NOTICE)
+license: BSD-3-Clause
 compatibility: requires the dfflib skill installed alongside
 ---
 

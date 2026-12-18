@@ -1,7 +1,7 @@
 ---
 name: dfflib
 description: "Guides Salesforce Apex work with D'fflib and fflib (Apex Enterprise Patterns). Use when deciding which (D')fflib layer Apex belongs in, writing or refactoring (D')fflib Apex, writing or fixing (D')fflib tests and mocks, planning D'fflib adoption or what to refactor first, using D'fflib collection, validation or picklist helpers, or comparing fflib with D'fflib."
-license: CC-BY-NC-4.0 AND BSD-3-Clause (see dfflib/NOTICE)
+license: BSD-3-Clause AND CC-BY-NC-4.0
 ---
 
 # D'fflib

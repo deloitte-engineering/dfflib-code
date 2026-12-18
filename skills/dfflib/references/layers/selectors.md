@@ -1,5 +1,6 @@
 ---
 source: [https://deloitte-engineering.github.io/dfflib/docs/how/selectors/, https://deloitte-engineering.github.io/dfflib/docs/what/selectors/]
+license: CC-BY-NC-4.0
 dfflib-version: 1.0.0
 ---
 

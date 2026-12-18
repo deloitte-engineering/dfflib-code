@@ -32,4 +32,4 @@ This line points the agent at the skills. `dfflib-setup` later adds a second lin
 
 ## Licence
 
-See [dfflib/NOTICE](dfflib/NOTICE).
+Skills BSD-3-Clause; `dfflib/references/` CC-BY-NC-4.0, adapted from the [D'fflib documentation site](https://deloitte-engineering.github.io/dfflib/). See [dfflib/NOTICE](dfflib/NOTICE).

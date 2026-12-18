@@ -1,7 +1,7 @@
 ---
 name: dfflib-migrate
 description: "Migrates fflib-apex-common/apex-mocks code to D'fflib, or upgrades D'fflib versions: assessment report, effort and impact, batch plan, per-layer edits. Use when a move to D'fflib or a D'fflib upgrade is decided, or an fflib -> D'fflib migration assessment is requested."
-license: CC-BY-NC-4.0 AND BSD-3-Clause (see dfflib/NOTICE)
+license: BSD-3-Clause
 compatibility: requires the dfflib skill installed alongside
 ---
 

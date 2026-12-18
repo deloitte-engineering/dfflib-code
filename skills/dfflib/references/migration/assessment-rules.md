@@ -1,5 +1,6 @@
 ---
 source: [https://deloitte-engineering.github.io/dfflib/docs/how/get-started/, https://deloitte-engineering.github.io/dfflib/docs/how/adoption/]
+license: CC-BY-NC-4.0
 dfflib-version: 1.0.0
 ---
 

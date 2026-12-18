@@ -1,7 +1,7 @@
 ---
 name: dfflib-review
 description: "Reviews Apex against D'fflib layer rules and API usage, with Must/Should/Could findings. Use when reviewing a diff, branch or files in a fflib or D'fflib codebase."
-license: CC-BY-NC-4.0 AND BSD-3-Clause (see dfflib/NOTICE)
+license: BSD-3-Clause
 compatibility: requires the dfflib skill installed alongside
 ---
 
