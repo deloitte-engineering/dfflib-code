@@ -6,7 +6,7 @@ Manual evals for the four `dfflib` skills. Each case in `cases/` names a prompt,
 
 1. Copy the fixture into an empty working folder (never into a real project).
 2. Apply the case's "Before the run" steps (for example, create `dfflib.project.md` with the given values).
-3. Install the four skill folders side by side in the agent's skills folder (see `dfflib/README.md`).
+3. Install the four skill folders side by side in the agent's skills folder (see [../README.md](../README.md)).
 4. Start a fresh agent session in the working folder and send the prompt verbatim. Answer the agent's questions with the case's scripted answers; anything not scripted gets "use your recommendation".
 5. Save the full transcript as `_eval-transcript.md` in the working folder (every prompt, question, answer and file write, in order). Chat-only criteria are scored from it; a run without a transcript is not scored.
 6. Score every pass criterion as pass or fail. A case passes when all criteria pass.

@@ -8,7 +8,7 @@ Pinned to D'fflib 1.0.0 (API 68.0).
 
 | Skill | Purpose |
 | --- | --- |
-| `dfflib` | Hub (this folder): layer placement, code generation, fflib vs D'fflib. Holds all `references/`. |
+| `dfflib` | Hub: layer placement, code generation, fflib vs D'fflib. Holds all `references/`. |
 | `dfflib-setup` | Detects and records project conventions in `dfflib.project.md`. |
 | `dfflib-migrate` | fflib -> D'fflib migration and D'fflib upgrades: report, batch plan, edits. |
 | `dfflib-review` | Review against D'fflib layer rules and API usage (Must / Should / Could). |
@@ -17,7 +17,7 @@ The spokes require `dfflib` installed alongside: they link `../dfflib/references
 
 ## Install
 
-Copy the four skill folders side by side into your agent's skills folder.
+Copy the four skill folders side by side into your agent's skills folder. `evals/` and this README stay in the repository.
 
 ## Agents without skill support
 
@@ -28,6 +28,8 @@ Add this to the repository's `AGENTS.md` (or the tool's equivalent instructions 
 For Apex layer placement, fflib or D'fflib code, migration, upgrades or review, read `<skills-folder>/dfflib/SKILL.md` and follow it.
 ```
 
+This line points the agent at the skills. `dfflib-setup` later adds a second line that points at the project's conventions in `dfflib.project.md`; keep both.
+
 ## Licence
 
-See `NOTICE` in this folder.
+See [dfflib/NOTICE](dfflib/NOTICE).
