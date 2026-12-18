@@ -4,6 +4,8 @@
 // The one module that decides it.
 //   RELEASE_PR_LABEL, isReleasePr   identity: a release PR is an open PR with the label
 //                                   release-please puts on it
+//   RELEASE_TAGGED_LABEL,           lifecycle: open, published or not a release PR, from the
+//   RELEASE_PR_STATE, releasePrState  two labels; no other script spells or compares them
 //   fromThisRepo                    the fork rule: the PR head must live in this repository
 //   selectReleasePr                 pure: the release PR among PRs, or the one named by an input
 //   listOpenReleasePrs              GitHub: the open release PRs, every page
@@ -16,10 +18,21 @@
 // =============================================================================
 
 const RELEASE_PR_LABEL = 'autorelease: pending';
+const RELEASE_TAGGED_LABEL = 'autorelease: tagged';
+const RELEASE_PR_STATE = Object.freeze({ OPEN: 'open', PUBLISHED: 'published' });
 
-// The release PR identity, once: a PR is the release PR when it carries the label
-// release-please puts on it. labels are names or label objects as the API returns them.
-const isReleasePr = (labels) => labels.some((label) => (typeof label === 'string' ? label : label.name) === RELEASE_PR_LABEL);
+// The release PR lifecycle, once: 'open' (pending), 'published' (tagged) or null (not a
+// release PR). Both labels count as open: a half-finished swap, which publish finishes.
+// labels are names or label objects as the API returns them.
+function releasePrState(labels) {
+  const names = labels.map((label) => (typeof label === 'string' ? label : label.name));
+  if (names.includes(RELEASE_PR_LABEL)) return RELEASE_PR_STATE.OPEN;
+  if (names.includes(RELEASE_TAGGED_LABEL)) return RELEASE_PR_STATE.PUBLISHED;
+  return null;
+}
+
+// The release PR identity: an open release PR.
+const isReleasePr = (labels) => releasePrState(labels) === RELEASE_PR_STATE.OPEN;
 
 // The fork rule, once: the release branch is data we build and push to, so the PR
 // head must live in this repository. `pr` comes from the pulls API (issue objects
@@ -75,4 +88,7 @@ async function checkMaintainer({ github, owner, repo, login }) {
   return { allowed: false, notice: `${login} has the "${level.role_name || level.permission}" role; ${MAINTAINER_ROLES.join(' or ')} is needed` };
 }
 
-module.exports = { RELEASE_PR_LABEL, isReleasePr, fromThisRepo, selectReleasePr, listOpenReleasePrs, checkMaintainer };
+module.exports = {
+  RELEASE_PR_LABEL, RELEASE_TAGGED_LABEL, RELEASE_PR_STATE, releasePrState, isReleasePr,
+  fromThisRepo, selectReleasePr, listOpenReleasePrs, checkMaintainer,
+};
