@@ -16,6 +16,7 @@ const { effectiveNotes, previousReleaseTag } = require('./release-rules.cjs');
 const { githubPinReader, pinsAt } = require('./release-pins.cjs');
 const { LINKS_PENDING, installUrls, renderHeader } = require('./release-notes-header.cjs');
 const { standaloneFirst } = require('./release-package-set.cjs');
+const { releasePrState } = require('./release-pr.cjs');
 
 // A code fence longer than any backtick run in `text`, so the text cannot close it.
 function fenceFor(text) {
@@ -287,10 +288,11 @@ async function collectReleasePrs({ github, owner, repo, base, head, log = consol
   }
   log(`Fetched details for ${prs.length} PRs`);
 
-  // Step 4: Skip bot-authored PRs (Renovate/Dependabot) and PRs that only move submodule pointers
-  // (the upstream pin lines show those) so they don't clutter the notes or the New Contributors list.
-  const releasablePrs = prs.filter((pr) => !pr.author.endsWith('[bot]') && !isPinBump(pr.files));
-  log(`${releasablePrs.length} of ${prs.length} PRs after excluding bots and submodule bumps`);
+  // Step 4: Skip bot-authored PRs (Renovate/Dependabot), PRs that only move submodule pointers
+  // (the upstream pin lines show those) and release PRs, so they don't clutter the notes or
+  // the New Contributors list.
+  const releasablePrs = prs.filter((pr) => !pr.author.endsWith('[bot]') && !isPinBump(pr.files) && releasePrState(pr.labels) === null);
+  log(`${releasablePrs.length} of ${prs.length} PRs after excluding bots, submodule bumps and release PRs`);
 
   // Step 5: Detect first-time contributors (exactly one merged PR).
   // One search per author: the search API allows only 30 requests a minute.

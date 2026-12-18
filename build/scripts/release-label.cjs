@@ -2,16 +2,13 @@
 // release-label.cjs - The automation-managed override label of a release PR
 // =============================================================================
 // One automation-managed label, a mirror of a state and never a source of truth
-// (nothing reads it as one), plus the literals that request a beta build and mark a
-// published release (the release PR identity is release-pr.cjs):
+// (nothing reads it as one), plus the literal that requests a beta build (the release PR
+// identity and lifecycle labels are release-pr.cjs):
 //   `release-notes: override`  the override box holds a valid, non-empty override.
-// `autorelease: tagged` is release-please's label of a published release PR; publish
-// (release-publish.cjs) swaps `autorelease: pending` for it.
 // CommonJS so actions/github-script can require() it from the checked-out repo.
 // =============================================================================
 
 const OVERRIDE_LABEL = 'release-notes: override';
-const RELEASE_TAGGED_LABEL = 'autorelease: tagged';
 const BETA_REQUEST_LABEL = 'release: build-beta';
 
 // How each managed label is created and how its state reads in the log.
@@ -77,4 +74,4 @@ async function syncManagedLabel({ github, owner, repo, prNumber, name, active, l
 
 const syncOverrideLabel = ({ log = console.log, ...rest }) => syncManagedLabel({ ...rest, name: OVERRIDE_LABEL, log });
 
-module.exports = { OVERRIDE_LABEL, RELEASE_TAGGED_LABEL, BETA_REQUEST_LABEL, listLabelNames, syncOverrideLabel };
+module.exports = { OVERRIDE_LABEL, BETA_REQUEST_LABEL, listLabelNames, syncOverrideLabel };
