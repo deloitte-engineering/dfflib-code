@@ -2,14 +2,12 @@ D'fflib agent skills
 
 Paths are relative to the skills folder.
 
-BSD-3-Clause (https://github.com/deloitte-engineering/dfflib-code/blob/main/LICENSE):
-everything under skills/, except the CC-BY-NC-4.0 files listed below. This covers
-the SKILL.md files and assets/ of all four skills, evals/,
-dfflib/references/migration/application-to-metadata.apex, and the Apex snippets
-in the reference files.
-
 CC-BY-NC-4.0 (https://creativecommons.org/licenses/by-nc/4.0/):
-the text of the dfflib/references/ .md files. Each one names its licence and its
-source page in its frontmatter. They are adapted from the D'fflib documentation
-by Deloitte, https://deloitte-engineering.github.io/dfflib/, under the licence
-that site states. Changes: distilled and condensed for AI agents.
+the text of the .md files in dfflib/references/. Each file names its licence
+and source page in its frontmatter. Adapted from the D'fflib documentation,
+https://deloitte-engineering.github.io/dfflib/, under the licence that site
+states. Changes: distilled and condensed for AI agents.
+
+BSD-3-Clause (https://github.com/deloitte-engineering/dfflib-code/blob/main/LICENSE):
+everything else under skills/, including the Apex snippets in those reference
+files and the .apex files in dfflib/references/.
